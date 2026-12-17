@@ -117,3 +117,11 @@ class DateReports(Enum):
     PREVIOUS = '📅 Предыдущий месяц'
     CURRENT = '📅 Текущиий месяц'
     PERIOD = '📅 Выбрать период'
+
+
+class DateStats(Enum):
+    PREVIOUS = '📅 Предыдущий месяц'
+    CURRENT = '📅 Текущиий месяц'
+    PREVIOUS_YEAR = '📅 Предыдущий год'
+    CURRENT_YEAR = '📅 Текущий год'
+    PERIOD = '📅 Выбрать период'

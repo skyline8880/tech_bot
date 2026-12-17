@@ -5,11 +5,12 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 # from bitrix_api.bitrix_api import BitrixMethods
 from constants.buttons_init import (ActionButtons, CreatorButtons,
                                     CurrentRequestActionButtons, DateReports,
-                                    ReportsRequest, RequestButtons)
+                                    DateStats, ReportsRequest, RequestButtons)
 from constants.database_init import Department, Position
 from core.secrets import TelegramSectrets
 from filters.callback_filters import (CurrentRequestActionCallbackData,
-                                      DateReportsCD, DepartmentCallbackData,
+                                      DateReportsCD, DateStatsCD,
+                                      DepartmentCallbackData,
                                       GetCurrentRequestCallbackData,
                                       PositionCallbackData, ReportsRequestCD,
                                       RequestActionCallbackData,
@@ -662,6 +663,28 @@ def date_reports_keyboard():  # Меню выбора периода
                 callback_data=UserCreatorCallbackData(
                     creator=CreatorButtons.REPORT).pack()
                     )
+        ]
+    )
+
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+def date_stats_keyboard():
+    buttons = []
+
+    for butt in DateStats:
+        buttons.append([
+            InlineKeyboardButton(
+                text=butt.value,
+                callback_data=DateStatsCD(dt_stat=butt).pack())
+            ]
+        )
+    buttons.append(
+        [
+            InlineKeyboardButton(
+                text=ActionButtons.MENU.value,
+                callback_data=UserActionsCallbackData(
+                    action=ActionButtons.MENU).pack())
         ]
     )
 

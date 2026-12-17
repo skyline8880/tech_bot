@@ -408,6 +408,7 @@ SELECT_STATISTIC_OF_DEPARTMENTS = f'''
             COUNT(status_id)
         FROM {Tables.SCHEMA}.{Tables.REQUEST}
         WHERE status_id = 1
+        AND CAST(create_date AS DATE) BETWEEN %(sdate)s AND %(edate)s
         GROUP BY department_id
         ),
         tech_work AS (
@@ -416,6 +417,7 @@ SELECT_STATISTIC_OF_DEPARTMENTS = f'''
             COUNT(status_id)
         FROM {Tables.SCHEMA}.{Tables.REQUEST}
         WHERE status_id = 2
+        AND CAST(create_date AS DATE) BETWEEN %(sdate)s AND %(edate)s
         GROUP BY department_id
         ),
         mgrtech_work AS (
@@ -424,6 +426,7 @@ SELECT_STATISTIC_OF_DEPARTMENTS = f'''
             COUNT(status_id)
         FROM {Tables.SCHEMA}.{Tables.REQUEST}
         WHERE status_id = 3
+        AND CAST(create_date AS DATE) BETWEEN %(sdate)s AND %(edate)s
         GROUP BY department_id
         ),
         headtech_work AS (
@@ -432,6 +435,7 @@ SELECT_STATISTIC_OF_DEPARTMENTS = f'''
             COUNT(status_id)
         FROM {Tables.SCHEMA}.{Tables.REQUEST}
         WHERE status_id = 4
+        AND CAST(create_date AS DATE) BETWEEN %(sdate)s AND %(edate)s
         GROUP BY department_id
         ),
         done AS (
@@ -440,6 +444,7 @@ SELECT_STATISTIC_OF_DEPARTMENTS = f'''
             COUNT(status_id)
         FROM {Tables.SCHEMA}.{Tables.REQUEST}
         WHERE status_id = 5
+        AND CAST(create_date AS DATE) BETWEEN %(sdate)s AND %(edate)s
         GROUP BY department_id
         )
     SELECT

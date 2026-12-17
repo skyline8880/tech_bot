@@ -10,18 +10,21 @@ from aiogram.utils.chat_action import ChatActionSender
 from dateutil.relativedelta import relativedelta
 
 from bot.bot import bot
-from constants.buttons_init import CreatorButtons, DateReports
+from constants.buttons_init import CreatorButtons, DateReports, DateStats
 from database.database import Database
-from filters.callback_filters import (DateReportsCD, ReportsRequestCD,
+from filters.callback_filters import (DateReportsCD, DateStatsCD,
+                                      ReportsRequestCD,
                                       UserCreatorCallbackData)
 from filters.message_filters import IsActive, IsAdmin, IsMainAdmin, IsTop
 from keyboards.menu import (back_to_reports, date_reports_keyboard,
-                            menu_keyboard, reports_keyboard)
+                            date_stats_keyboard, menu_keyboard,
+                            reports_keyboard)
 from messages.reports_stat import (add_reports_period_message,
                                    period_reports_data, period_reports_nodata,
                                    statistic_message)
 from states.states import DatePeriod
 from utils.action_mapping import action_mapping
+from utils.dates import dates
 
 router = Router()
 
@@ -34,17 +37,62 @@ async def choose_stat_action(
         query: CallbackQuery, state: FSMContext) -> None:
     await query.answer(CreatorButtons.STAT.value)
     await query.message.delete()
+    await query.message.answer(
+        text="Выберите период статистики",
+        reply_markup=date_stats_keyboard()
+    )
+    # db = Database()
+    # user_data = await db.get_employee_by_sign(query.from_user.id)
+    # department_id = None
+    # if user_data[4] > 3:
+    #     department_id = user_data[6]
+    # await query.message.answer(
+    #     text=statistic_message(
+    #         await db.get_statistic_of_departments(
+    #             department_id=department_id)),
+    #     reply_markup=menu_keyboard)
+
+
+@router.callback_query(
+    DateStatsCD.filter(),
+    IsActive(), or_f(IsMainAdmin(), IsAdmin(), IsTop()))
+async def choose_stat_period(
+        query: CallbackQuery, state: FSMContext) -> None:
+    cur_act = query.data.split(":")
+    await query.answer(cur_act)
+    if cur_act == DateStats.PERIOD.value:
+        print("DEV MODE")
+        return
+    if cur_act == DateStats.PREVIOUS.value:
+        sdate, edate = dates.get_month_period(move=-1)
+    if cur_act == DateStats.CURRENT.value:
+        sdate, edate = dates.get_month_period()
+    if cur_act == DateStats.PREVIOUS_YEAR.value:
+        sdate, edate = dates.get_year_period(move=-1)
+    if cur_act == DateStats.CURRENT_YEAR.value:
+        sdate, edate = dates.get_year_period()
     db = Database()
     user_data = await db.get_employee_by_sign(query.from_user.id)
     department_id = None
     if user_data[4] > 3:
         department_id = user_data[6]
-
     await query.message.answer(
         text=statistic_message(
             await db.get_statistic_of_departments(
+                sdate=sdate.date(),
+                edate=edate.date(),
                 department_id=department_id)),
         reply_markup=menu_keyboard)
+
+
+# @router.callback_query(
+#     DateStatsCD.filter(
+#         F.dt_stat == DateStats.PERIOD),
+#     IsActive(), or_f(IsMainAdmin(), IsAdmin(), IsTop()))
+# async def choose_stat_custom_period(
+#         query: CallbackQuery, state: FSMContext) -> None:
+#     await query.answer(query.data.split(":"))
+#     print(query.data.split(":"))
 
 
 @router.callback_query(

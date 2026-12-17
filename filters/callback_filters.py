@@ -4,8 +4,9 @@ from aiogram.filters.callback_data import CallbackData
 
 from constants.buttons_init import (ActionButtons, CreatorButtons,
                                     CurrentRequestActionButtons, DateReports,
-                                    DepartmentFloor, ExecutorButtons,
-                                    ReportsRequest, RequestButtons)
+                                    DateStats, DepartmentFloor,
+                                    ExecutorButtons, ReportsRequest,
+                                    RequestButtons)
 from constants.database_init import Position
 
 
@@ -72,3 +73,7 @@ class ReportsRequestCD(CallbackData, prefix='report_req'):
 
 class DateReportsCD(CallbackData, prefix='dt_rep'):
     dt_rep: DateReports
+
+
+class DateStatsCD(CallbackData, prefix='dt_stat'):
+    dt_stat: DateStats

@@ -356,12 +356,20 @@ class Database:
         result = await cursor.fetchone()
         return result
 
-    async def get_statistic_of_departments(self, department_id=None):
+    async def get_statistic_of_departments(
+            self,
+            sdate,
+            edate,
+            department_id=None):
         WHERE_DEPARTMENT_ID = '\nWHERE dep.id = %(department_id)s'
-        params = {'department_id': department_id}
+        params = {
+            'sdate': sdate,
+            'edate': edate,
+            'department_id': department_id
+        }
         if department_id is None:
             WHERE_DEPARTMENT_ID = ''
-            params = None
+            params.pop('department_id')
         connection = await CreateConnection()
         cursor = connection.cursor()
         await cursor.execute(
