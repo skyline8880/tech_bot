@@ -18,11 +18,11 @@ from filters.callback_filters import (DateReportsCD, DateStatsCD,
 from filters.message_filters import IsActive, IsAdmin, IsMainAdmin, IsTop
 from keyboards.menu import (back_to_reports, date_reports_keyboard,
                             date_stats_keyboard, menu_keyboard,
-                            reports_keyboard)
+                            reports_keyboard, stat_keyboard)
 from messages.reports_stat import (add_reports_period_message,
                                    period_reports_data, period_reports_nodata,
                                    statistic_message)
-from states.states import DatePeriod
+from states.states import DatePeriod, StatDatePeriod
 from utils.action_mapping import action_mapping
 from utils.dates import dates
 
@@ -41,16 +41,6 @@ async def choose_stat_action(
         text="Выберите период статистики",
         reply_markup=date_stats_keyboard()
     )
-    # db = Database()
-    # user_data = await db.get_employee_by_sign(query.from_user.id)
-    # department_id = None
-    # if user_data[4] > 3:
-    #     department_id = user_data[6]
-    # await query.message.answer(
-    #     text=statistic_message(
-    #         await db.get_statistic_of_departments(
-    #             department_id=department_id)),
-    #     reply_markup=menu_keyboard)
 
 
 @router.callback_query(
@@ -58,10 +48,17 @@ async def choose_stat_action(
     IsActive(), or_f(IsMainAdmin(), IsAdmin(), IsTop()))
 async def choose_stat_period(
         query: CallbackQuery, state: FSMContext) -> None:
-    cur_act = query.data.split(":")
+    _, cur_act = query.data.split(":")
     await query.answer(cur_act)
+    await query.message.delete()
     if cur_act == DateStats.PERIOD.value:
-        print("DEV MODE")
+        await state.set_state(StatDatePeriod.start_message)
+        await state.update_data(start_message=query.message.message_id)
+        await state.set_state(StatDatePeriod.period)
+        await query.message.answer(
+            text=add_reports_period_message(),
+            reply_markup=stat_keyboard
+        )
         return
     if cur_act == DateStats.PREVIOUS.value:
         sdate, edate = dates.get_month_period(move=-1)
@@ -85,14 +82,42 @@ async def choose_stat_period(
         reply_markup=menu_keyboard)
 
 
-# @router.callback_query(
-#     DateStatsCD.filter(
-#         F.dt_stat == DateStats.PERIOD),
-#     IsActive(), or_f(IsMainAdmin(), IsAdmin(), IsTop()))
-# async def choose_stat_custom_period(
-#         query: CallbackQuery, state: FSMContext) -> None:
-#     await query.answer(query.data.split(":"))
-#     print(query.data.split(":"))
+@router.message(StatDatePeriod.period,
+                IsActive(),
+                or_f(IsMainAdmin(),
+                     IsAdmin(), IsTop())
+                )
+async def choose_reports_period_message(
+        message: Message, state: FSMContext) -> None:
+    if message.content_type == "text":
+        try:
+            cleaned_input = re.sub(r'\s*-\s*', '-', message.text)
+            sdate, edate = cleaned_input.split('-')
+            sdate_, _, _, _, _, _, _, _ = dates.split_date(sdate)
+            edate_, _, _, _, _, _, _, _ = dates.split_date(edate)
+            if re.match(r'^\s*\d{2}\.\d{2}\.\d{4}\s*'
+                            r'-\s*\d{2}\.\d{2}\.\d{4}\s*$', message.text):
+                await bot.clear_messages(
+                    message=message,
+                    state=state, finish=True)
+                db = Database()
+                user_data = await db.get_employee_by_sign(message.from_user.id)
+                department_id = None
+                if user_data[4] > 3:
+                    department_id = user_data[6]
+                await message.answer(
+                    text=statistic_message(
+                        await db.get_statistic_of_departments(
+                            sdate=sdate_.date(),
+                            edate=edate_.date(),
+                            department_id=department_id)),
+                    reply_markup=menu_keyboard)
+                return
+        except Exception as e:
+            raise Exception
+    await bot.clear_messages(
+        message=message,
+        state=state, finish=False)
 
 
 @router.callback_query(

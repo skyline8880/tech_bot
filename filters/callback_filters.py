@@ -75,5 +75,5 @@ class DateReportsCD(CallbackData, prefix='dt_rep'):
     dt_rep: DateReports
 
 
-class DateStatsCD(CallbackData, prefix='dt_stat'):
+class DateStatsCD(CallbackData, prefix='dt_stats'):
     dt_stat: DateStats

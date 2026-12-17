@@ -37,6 +37,15 @@ menu_button = [
 menu_keyboard = InlineKeyboardMarkup(
     row_width=1, inline_keyboard=[menu_button])
 
+stat_button = [
+    InlineKeyboardButton(
+        text=CreatorButtons.STAT.value,
+        callback_data=UserCreatorCallbackData(
+            creator=CreatorButtons.STAT).pack())
+]
+stat_keyboard = InlineKeyboardMarkup(
+    row_width=1, inline_keyboard=[stat_button])
+
 back_button = [
     InlineKeyboardButton(
         text=ActionButtons.BACK.value,

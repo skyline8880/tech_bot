@@ -78,9 +78,10 @@ class DateTime:
     def split_date(
         self,
         date: Union[dt.datetime, dt.date, str] = dt.datetime.now()
-    ) -> Tuple[int, int, int, int, int, int, int, int]:
+    ) -> Tuple[dt.datetime, int, int, int, int, int, int, int]:
         catch_date = date
         if isinstance(date, str):
+            catch_date = catch_date.strip()
             patterns = (
                 {
                     "regex": (
@@ -91,8 +92,7 @@ class DateTime:
                     },
                 {
                     "regex": (
-                        r"\d{2,4}-\d{1,2}-\d{1,2} \d{1,2}:\d{1,2}:\d{1,2}"
-                        ),
+                        r"\d{2,4}-\d{1,2}-\d{1,2} \d{1,2}:\d{1,2}:\d{1,2}"),
                     "format": "%Y-%m-%d %H:%M:%S"
                     },
                 {
@@ -107,6 +107,29 @@ class DateTime:
                     "regex": r"\d{2,4}-\d{1,2}-\d{1,2}",
                     "format": "%Y-%m-%d"
                     },
+                {
+                    "regex": (
+                        r"\d{1,2}.\d{1,2}.\d{2,4} "
+                        r"\d{1,2}:\d{1,2}:\d{1,2}.\d{1,6}"),
+                    "format": "%d.%m.%Y %H:%M:%S.%f"
+                    },
+                {
+                    "regex": (
+                        r"\d{1,2}.\d{1,2}.\d{2,4} \d{1,2}:\d{1,2}:\d{1,2}"),
+                    "format": "%d.%m.%Y %H:%M:%S"
+                    },
+                {
+                    "regex": r"\d{1,2}.\d{1,2}.\d{2,4} \d{1,2}:\d{1,2}",
+                    "format": "%d.%m.%Y %H:%M"
+                    },
+                {
+                    "regex": r"\d{1,2}.\d{1,2}.\d{2,4} \d{1,2}",
+                    "format": "%d.%m.%Y %H"
+                    },
+                {
+                    "regex": r"\d{1,2}.\d{1,2}.\d{2,4}",
+                    "format": "%d.%m.%Y"
+                    },
             )
             for pattern in patterns:
                 gmatch = re.match(pattern=pattern.get("regex"), string=date)
@@ -115,7 +138,8 @@ class DateTime:
                         catch_date = dt.datetime.strptime(
                             gmatch.group(), pattern.get("format"))
                     except Exception:
-                        raise Exception
+                        return False
+                        # raise Exception
         return (
             catch_date, catch_date.year, catch_date.month, catch_date.day,
             catch_date.hour, catch_date.minute, catch_date.second,

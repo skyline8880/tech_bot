@@ -61,3 +61,7 @@ class HandoverRequest(StatesGroup):
 class DatePeriod(StatesGroup):
     start_message = State()
     period = State()
+
+class StatDatePeriod(StatesGroup):
+    start_message = State()
+    period = State()
