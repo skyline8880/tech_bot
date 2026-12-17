@@ -7,6 +7,7 @@ class CreatorButtons(Enum):
     REQUEST = '📑 Работа с заявками'
     STAT = '📊 Статистика'
     REPORT = '📊 Выгрузка отчётов'
+    EMPLOYEES = '👥 Список сотрудников'
 
 
 class RequestButtons(Enum):

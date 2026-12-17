@@ -101,7 +101,7 @@ back_keyboard = InlineKeyboardMarkup(
 
 
 def create_menu_by_position(position_id):
-    creator_menu_borders = [0, 6]
+    creator_menu_borders = [0, 7]
     request_menu_borders = [5, 6]
     if not int(position_id) < 5:
         creator_menu_borders = [6, 7]

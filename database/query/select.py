@@ -88,6 +88,26 @@ SELECT_EMPLOYEE_BY_SIGN = f'''
     OR emp.username::VARCHAR = %(employee_sign)s
     OR emp.full_name::VARCHAR = %(employee_sign)s
 '''
+SELECT_EMPLOYEES = f'''
+    SELECT
+        emp.id,
+        emp.is_active,
+        emp.telegram_id,
+        emp.username,
+        emp.full_name,
+        emp.last_name,
+        emp.first_name,
+        emp.position_id,
+        pos.name AS pos_name,
+        emp.department_id,
+        dep.name AS dep_name,
+        emp.phone
+    FROM {Tables.SCHEMA}.{Tables.EMPLOYEE} AS emp
+    LEFT JOIN {Tables.SCHEMA}.{Tables.POSITION} AS pos
+        ON emp.position_id = pos.id
+    LEFT JOIN {Tables.SCHEMA}.{Tables.DEPARTMENT} AS dep
+        ON emp.department_id = dep.id
+'''
 SELECT_EXECUTORS_BY_DEPRTMENT_ID = f'''
     SELECT
         telegram_id

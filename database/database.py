@@ -15,11 +15,12 @@ from database.query.select import (
     SELECT_DEAL_MSG_ID_AND_CREATOR_ID_OF_CURRENT_REQUEST,
     SELECT_DEPARTMENT_ACTIVE_REQUEST_LIST,
     SELECT_DEPARTMENT_REQUESTS_BY_STATUS, SELECT_DEPERTMENT_BY_SIGN,
-    SELECT_EMPLOYEE_BY_SIGN, SELECT_EXECUTOR_OWN_ACTIVE_REQUEST_LIST,
-    SELECT_EXECUTORS_BY_DEPRTMENT_ID, SELECT_GROUP_MSG_ID_OF_CURRENT_REQUEST,
-    SELECT_POSITION_BY_SIGN, SELECT_REPORT_REQUEST_TECH, SELECT_REQUESTS,
-    SELECT_REQUESTS_BY_DEPARTMENT, SELECT_REQUESTS_BY_STATUS,
-    SELECT_STATISTIC_OF_DEPARTMENTS, SELECT_STATUS_BY_SIGN)
+    SELECT_EMPLOYEE_BY_SIGN, SELECT_EMPLOYEES,
+    SELECT_EXECUTOR_OWN_ACTIVE_REQUEST_LIST, SELECT_EXECUTORS_BY_DEPRTMENT_ID,
+    SELECT_GROUP_MSG_ID_OF_CURRENT_REQUEST, SELECT_POSITION_BY_SIGN,
+    SELECT_REPORT_REQUEST_TECH, SELECT_REQUESTS, SELECT_REQUESTS_BY_DEPARTMENT,
+    SELECT_REQUESTS_BY_STATUS, SELECT_STATISTIC_OF_DEPARTMENTS,
+    SELECT_STATUS_BY_SIGN)
 from database.query.update import (UPDATE_CREATOR_IN_REQUESTS,
                                    UPDATE_DEAL_MSG_ID_IN_CURRENT_REQUEST,
                                    UPDATE_EMPLOYEE_ACTIVITY,
@@ -378,6 +379,35 @@ class Database:
         result = await cursor.fetchall()
         await connection.close()
         return result
+
+    async def get_employees(self):
+        connection = await CreateConnection()
+        cursor = connection.cursor()
+        await cursor.execute(query=SELECT_EMPLOYEES)
+        cols = [col[0] for col in cursor.description]
+        result = await cursor.fetchall()
+        await connection.close()
+        df = pd.DataFrame(data=result, columns=cols)
+        if df.empty:
+            return False
+        rename_ = {
+            "id": "Код",
+            "is_active": "Активный",
+            "telegram_id": "Код телеграм",
+            "username": "Имя пользователя",
+            "full_name": "Имя в телеграм",
+            "last_name": "Фамилия",
+            "first_name": "Имя",
+            "position_id": "Код должности",
+            "pos_name": "Должновть",
+            "department_id": "Код клуба",
+            "dep_name": "Клуб",
+            "phone": "Телефон",
+        }
+        df.rename(rename_, axis=1, inplace=True)
+        outputpath = set_path("Сотрудники.xlsx")
+        df.to_excel(outputpath, index=False)
+        return outputpath
 
     async def update_employee_activity(self, phone, is_active):
         connection = await CreateConnection()

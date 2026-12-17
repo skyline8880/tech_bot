@@ -31,6 +31,24 @@ router = Router()
 
 @router.callback_query(
     UserCreatorCallbackData.filter(
+        F.creator == CreatorButtons.EMPLOYEES),
+    IsActive(), or_f(IsMainAdmin(), IsAdmin()))
+async def choose_employee_list_action(
+        query: CallbackQuery, state: FSMContext) -> None:
+    await query.answer(CreatorButtons.EMPLOYEES.value)
+    db = Database()
+    filepath = await db.get_employees()
+    if not filepath:
+        return
+    await bot.send_document(
+        chat_id=query.message.chat.id,
+        document=FSInputFile(path=filepath, filename="Сотрудники.xlsx"),
+        caption='Список сотрудников готов'
+    )
+
+
+@router.callback_query(
+    UserCreatorCallbackData.filter(
         F.creator == CreatorButtons.STAT),
     IsActive(), or_f(IsMainAdmin(), IsAdmin(), IsTop()))
 async def choose_stat_action(
@@ -87,7 +105,7 @@ async def choose_stat_period(
                 or_f(IsMainAdmin(),
                      IsAdmin(), IsTop())
                 )
-async def choose_reports_period_message(
+async def choose_stats_period_message(
         message: Message, state: FSMContext) -> None:
     if message.content_type == "text":
         try:
@@ -95,8 +113,9 @@ async def choose_reports_period_message(
             sdate, edate = cleaned_input.split('-')
             sdate_, _, _, _, _, _, _, _ = dates.split_date(sdate)
             edate_, _, _, _, _, _, _, _ = dates.split_date(edate)
-            if re.match(r'^\s*\d{2}\.\d{2}\.\d{4}\s*'
-                            r'-\s*\d{2}\.\d{2}\.\d{4}\s*$', message.text):
+            if re.match(
+                    r'^\s*\d{2}\.\d{2}\.\d{4}\s*'
+                    r'-\s*\d{2}\.\d{2}\.\d{4}\s*$', message.text):
                 await bot.clear_messages(
                     message=message,
                     state=state, finish=True)
@@ -114,7 +133,7 @@ async def choose_reports_period_message(
                     reply_markup=menu_keyboard)
                 return
         except Exception as e:
-            raise Exception
+            print(str(e))
     await bot.clear_messages(
         message=message,
         state=state, finish=False)
