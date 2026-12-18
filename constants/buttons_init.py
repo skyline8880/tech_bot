@@ -123,10 +123,10 @@ class DateReports(Enum):
 class DateStats(Enum):
     YESTERDAY = '📅 Вчера'
     TODAY = '📅 Сегодня'
-    LAST_WEEK = '📅 Предыдущая неделя'
+    LAST_WEEK = '📅 Прошлая неделя'
     THIS_WEEK = '📅 Текущая неделя'
-    PREVIOUS = '📅 Предыдущий месяц'
+    PREVIOUS = '📅 Прошлый месяц'
     CURRENT = '📅 Текущиий месяц'
-    # PREVIOUS_YEAR = '📅 Предыдущий год'
+    # PREVIOUS_YEAR = '📅 Прошлый год'
     # CURRENT_YEAR = '📅 Текущий год'
     PERIOD = '📅 Выбрать период'
