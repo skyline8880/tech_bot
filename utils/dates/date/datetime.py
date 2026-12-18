@@ -146,6 +146,18 @@ class DateTime:
             catch_date.microsecond
             )
 
+    def get_week_period(
+        self,
+        move: int = 0,
+        rdate: Union[dt.datetime, dt.date, str] = dt.datetime.now()
+    ) -> Tuple[dt.datetime, dt.datetime]:
+        start_week_date = self.date(move=-rdate.weekday())
+        end_week_date = self.date(move=6 - rdate.weekday())
+        if move != 0:
+            start_week_date = start_week_date + timedelta(weeks=move)
+            end_week_date = end_week_date + timedelta(weeks=move)
+        return start_week_date, end_week_date     
+
     def get_month_period(
         self,
         move: int = 0,
