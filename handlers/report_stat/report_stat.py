@@ -138,10 +138,12 @@ async def choose_stats_period_message(
                     department_id = user_data[6]
                 await message.answer(
                     text=statistic_message(
-                        await db.get_statistic_of_departments(
+                        data=await db.get_statistic_of_departments(
                             sdate=sdate_.date(),
                             edate=edate_.date(),
-                            department_id=department_id)),
+                            department_id=department_id),
+                    sdate=sdate_,
+                    edate=edate_),
                     reply_markup=menu_keyboard)
                 return
         except Exception as e:
