@@ -53,19 +53,19 @@ async def dev_command(message: Message) -> None:
         phone='79258999734'
     )
     print('ADMIN - Main admin added')
-    await db.insert_into_employee_hire(
-        position_id=2,
-        department_id=3,
-        phone='79858518587')
-    await db.insert_into_employee_auth(
-        telegram_id=244904113,
-        username='yushem',
-        full_name='Yury Shemanaev',
-        last_name='Шеманаев',
-        first_name='Юрий',
-        phone='79858518587'
-    )
-    print('HEAD TECH - Admin added')
+    # await db.insert_into_employee_hire(
+    #     position_id=2,
+    #     department_id=3,
+    #     phone='79858518587')
+    # await db.insert_into_employee_auth(
+    #     telegram_id=244904113,
+    #     username='yushem',
+    #     full_name='Yury Shemanaev',
+    #     last_name='Шеманаев',
+    #     first_name='Юрий',
+    #     phone='79858518587'
+    # )
+    # print('HEAD TECH - Admin added')
     user_data = await db.get_employee_by_sign(message.from_user.id)
     if user_data:
         if user_data[4] != 5:

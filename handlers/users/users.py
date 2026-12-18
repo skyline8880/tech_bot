@@ -69,7 +69,7 @@ async def get_phone(message: Message, state: FSMContext) -> None:
             await message.answer(
                 text=no_self_fire_message())
             return
-        if user_data[4] >= required_user[4]:
+        if user_data[4] >= required_user[4] and user_data[4] != 1:
             await message.answer(
                 text=no_access_position_message(required_user[5]))
             return
@@ -97,7 +97,7 @@ async def get_phone(message: Message, state: FSMContext) -> None:
         return
     if required_user is not None:
         if required_user[0]:
-            if user_data[4] >= required_user[4]:
+            if user_data[4] >= required_user[4] and user_data[4] != 1:
                 await message.answer(
                     text=no_access_hire_position_message(required_user[5]))
                 return
