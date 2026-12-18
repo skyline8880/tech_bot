@@ -92,10 +92,10 @@ async def choose_stat_period(
         sdate, edate = dates.get_month_period(move=-1)
     if cur_act == DateStats.CURRENT.value:
         sdate, edate = dates.get_month_period()
-    if cur_act == DateStats.PREVIOUS_YEAR.value:
-        sdate, edate = dates.get_year_period(move=-1)
-    if cur_act == DateStats.CURRENT_YEAR.value:
-        sdate, edate = dates.get_year_period()
+    # if cur_act == DateStats.PREVIOUS_YEAR.value:
+    #     sdate, edate = dates.get_year_period(move=-1)
+    # if cur_act == DateStats.CURRENT_YEAR.value:
+    #     sdate, edate = dates.get_year_period()
     db = Database()
     user_data = await db.get_employee_by_sign(query.from_user.id)
     department_id = None
@@ -103,10 +103,12 @@ async def choose_stat_period(
         department_id = user_data[6]
     await query.message.answer(
         text=statistic_message(
-            await db.get_statistic_of_departments(
+            data=await db.get_statistic_of_departments(
                 sdate=sdate.date(),
                 edate=edate.date(),
-                department_id=department_id)),
+                department_id=department_id),
+            sdate=sdate,
+            edate=edate),
         reply_markup=menu_keyboard)
 
 

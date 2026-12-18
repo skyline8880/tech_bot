@@ -156,7 +156,7 @@ class DateTime:
         if move != 0:
             start_week_date = start_week_date + timedelta(weeks=move)
             end_week_date = end_week_date + timedelta(weeks=move)
-        return start_week_date, end_week_date     
+        return start_week_date, end_week_date
 
     def get_month_period(
         self,

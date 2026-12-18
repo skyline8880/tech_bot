@@ -6,8 +6,11 @@ from constants.buttons_init import CreatorButtons
 from constants.database_init import RequestStatus
 
 
-def statistic_message(data):
-    data_array = [Bold(CreatorButtons.STAT.value)]
+def statistic_message(data, sdate, edate):
+    data_array = [
+        Bold(CreatorButtons.STAT.value),
+        f"c {sdate.date()} по {edate.date()}"
+    ]
     as_marked_section
     for line in data:
         new, ontech, onmgr, hangon, done = line[2:]
