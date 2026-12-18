@@ -142,8 +142,8 @@ async def choose_stats_period_message(
                             sdate=sdate_.date(),
                             edate=edate_.date(),
                             department_id=department_id),
-                    sdate=sdate_,
-                    edate=edate_),
+                        sdate=sdate_,
+                        edate=edate_),
                     reply_markup=menu_keyboard)
                 return
         except Exception as e:
