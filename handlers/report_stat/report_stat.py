@@ -78,18 +78,18 @@ async def choose_stat_period(
             reply_markup=stat_keyboard
         )
         return
-    if cur_act == DateStats.YESTERDAY.value:
-        sdate = dates.date(move=-1)
-        edate = sdate
+    # if cur_act == DateStats.YESTERDAY.value:
+    #     sdate = dates.date(move=-1)
+    #     edate = sdate
     if cur_act == DateStats.TODAY.value:
         sdate = dates.date()
         edate = sdate
-    if cur_act == DateStats.LAST_WEEK.value:
-        sdate, edate = dates.get_week_period(move=-1)
+    # if cur_act == DateStats.LAST_WEEK.value:
+    #     sdate, edate = dates.get_week_period(move=-1)
     if cur_act == DateStats.THIS_WEEK.value:
         sdate, edate = dates.get_week_period()
-    if cur_act == DateStats.PREVIOUS.value:
-        sdate, edate = dates.get_month_period(move=-1)
+    # if cur_act == DateStats.PREVIOUS.value:
+    #     sdate, edate = dates.get_month_period(move=-1)
     if cur_act == DateStats.CURRENT.value:
         sdate, edate = dates.get_month_period()
     # if cur_act == DateStats.PREVIOUS_YEAR.value:
